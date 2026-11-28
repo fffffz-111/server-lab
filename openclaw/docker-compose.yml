@@ -1,0 +1,13 @@
+services:
+  openclaw:
+    image: ghcr.io/nicepkg/openclaw:latest
+    container_name: openclaw
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - OPENAI_API_KEY=sk-xxx
+      - OPENAI_BASE_URL=https://api.deepseek.com/v1
+      - GATEWAY_TOKEN=your-secret-password
